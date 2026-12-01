@@ -186,12 +186,13 @@ function GoodsCard({
   onDownloadContract: () => void;
 }) {
   const getStatusBadge = (deliveryTime: string | null, status: string | null) => {
-    if (!deliveryTime) return { label: '—', className: 'bg-gray-100 text-gray-600' };
-    if (deliveryTime.includes('現貨')) return { label: '⚡ 現貨', className: 'bg-green-100 text-green-800' };
-    if (deliveryTime.includes('期貨')) return { label: '📦 期貨', className: 'bg-blue-100 text-blue-800' };
-    if (status && status.includes('獨家')) return { label: '🔒 獨家', className: 'bg-purple-100 text-purple-800' };
+    if (!deliveryTime && !status) return { label: '—', className: 'bg-gray-100 text-gray-600' };
+    // 失效/售罄優先級最高
     if (status && (status.includes('失效') || status.includes('售罄'))) return { label: '❌ 已失效', className: 'bg-red-100 text-red-800' };
-    return { label: deliveryTime, className: 'bg-gray-100 text-gray-800' };
+    if (deliveryTime && deliveryTime.includes('現貨')) return { label: '⚡ 現貨', className: 'bg-green-100 text-green-800' };
+    if (deliveryTime && deliveryTime.includes('期貨')) return { label: '📦 期貨', className: 'bg-blue-100 text-blue-800' };
+    if (status && status.includes('獨家')) return { label: '🔒 獨家', className: 'bg-purple-100 text-purple-800' };
+    return { label: deliveryTime || status || '—', className: 'bg-gray-100 text-gray-800' };
   };
 
   const statusBadge = getStatusBadge(item.delivery_time, item.status);
